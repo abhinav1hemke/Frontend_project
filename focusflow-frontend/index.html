@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101322">
+  <title>FocusFlow | Student Productivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>focus<span class="brand-light">flow</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span>☑</span> My tasks</a>
+        <a class="nav-link" href="#focus"><span>◷</span> Focus timer</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-icon">⚡</div>
+          <strong>Small steps,</strong>
+          <strong>big progress.</strong>
+          <p>Keep showing up. You're doing great.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div><div><strong>Student Space</strong><small>Personal workspace</small></div>
+          <span class="dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand">✦ focusflow</div>
+        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+        <div class="top-actions"><span class="today-pill" id="todayLabel"></span><button class="icon-btn" title="Notifications">♧</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">YOUR PERSONAL PRODUCTIVITY HUB</p><h1>Make today <span>count.</span></h1><p class="subheading">A little progress each day adds up to big results.</p></div>
+        <div class="streak-card"><div class="streak-emoji">🔥</div><div><strong>3 day streak</strong><small>You're building a habit!</small></div></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-foot"><span class="positive">↑ Keep it up</span><span>of <b id="totalCount">0</b> tasks</span></div><div class="progress-track"><div class="progress-fill purple-fill" id="taskProgress"></div></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Focus time</span><span class="stat-icon orange">◷</span></div><div class="stat-number"><span id="focusMinutes">0</span><small> min</small></div><div class="stat-foot"><span class="positive">Today's focus</span><span>Goal: 120 min</span></div><div class="progress-track"><div class="progress-fill orange-fill" id="focusProgress"></div></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Productivity score</span><span class="stat-icon green">✧</span></div><div class="stat-number" id="productivityScore">0<small>%</small></div><div class="stat-foot"><span class="positive">Your daily score</span><span>Based on tasks</span></div><div class="progress-track"><div class="progress-fill green-fill" id="scoreProgress"></div></div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel tasks-panel" id="tasks">
+          <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Today's tasks</h2></div><button class="primary-btn" id="openTaskForm">＋ Add task</button></div>
+          <div class="task-filters"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="active">In progress</button><button class="filter" data-filter="completed">Completed</button></div>
+          <form class="add-task-form hidden" id="taskForm"><input id="taskInput" type="text" placeholder="What do you need to get done?" maxlength="70" required><select id="taskPriority"><option value="Medium">Medium priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select><button class="primary-btn" type="submit">Save task</button></form>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state hidden" id="emptyState"><div>✧</div><strong>You're all caught up!</strong><p>Add a task and make your next move.</p></div>
+        </div>
+
+        <div class="right-column">
+          <div class="panel focus-panel" id="focus">
+            <div class="panel-heading"><div><p class="eyebrow">DEEP WORK</p><h2>Focus session</h2></div><span class="live-dot"></span></div>
+            <p class="focus-desc">One thing at a time. You've got this.</p>
+            <div class="timer-ring"><div class="timer-inner"><span id="timerDisplay">25:00</span><small>MINUTES</small></div></div>
+            <div class="timer-mode"><button class="mode-btn selected" data-minutes="25">Focus</button><button class="mode-btn" data-minutes="5">Short break</button><button class="mode-btn" data-minutes="15">Long break</button></div>
+            <div class="timer-controls"><button class="timer-reset" id="resetTimer" title="Reset">↺</button><button class="timer-start" id="toggleTimer">Start focus</button><button class="timer-reset" id="skipTimer" title="Skip">↠</button></div>
+            <p class="session-note">✦ <span id="sessionCount">0</span> focus sessions completed today</p>
+          </div>
+          <div class="quote-card"><div class="quote-mark">“</div><p>The secret of getting ahead is getting started.</p><small>— MARK TWAIN</small></div>
+        </div>
+      </section>
+      <footer>Made for your next big thing <span>✦</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
